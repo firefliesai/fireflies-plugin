@@ -1,0 +1,10 @@
+{
+  "name": "fireflies-plugin",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "sync-versions": "node scripts/sync-versions.mjs"
+  }
+}

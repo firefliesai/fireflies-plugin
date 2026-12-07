@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "fireflies",
+  "version": "0.2.0",
+  "description": "Search, quote, share, and manage your Fireflies meetings. Ask Fred about your meetings and connected apps.",
+  "author": {
+    "name": "Fireflies.ai",
+    "url": "https://fireflies.ai"
+  },
+  "homepage": "https://github.com/firefliesai/fireflies-plugin",
+  "repository": "https://github.com/firefliesai/fireflies-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://fireflies.ai/privacy-policy",
+  "keywords": [
+    "fireflies",
+    "fred",
+    "meetings",
+    "transcripts",
+    "mcp"
+  ]
+}
