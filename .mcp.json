@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fred": {
+      "type": "http",
+      "url": "https://askfred.fireflies.ai/mcp"
+    },
+    "fireflies": {
+      "type": "http",
+      "url": "https://api.fireflies.ai/mcp"
+    }
+  }
+}

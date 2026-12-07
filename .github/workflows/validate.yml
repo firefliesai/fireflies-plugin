@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+      - run: node scripts/validate.mjs
+      - name: Validate Cursor manifests against Cursor's schemas
+        run: |
+          curl -fsSL -o /tmp/cursor-plugin.schema.json https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json
+          npx -y ajv-cli@5 validate --spec=draft7 --strict=false -s /tmp/cursor-plugin.schema.json -d .cursor-plugin/plugin.json

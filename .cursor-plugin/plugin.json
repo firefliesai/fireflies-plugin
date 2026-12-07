@@ -1,0 +1,22 @@
+{
+  "name": "fireflies",
+  "displayName": "Fireflies",
+  "version": "0.2.0",
+  "description": "Search, quote, share, and manage your Fireflies meetings. Ask Fred about your meetings and connected apps.",
+  "author": {
+    "name": "Fireflies.ai"
+  },
+  "homepage": "https://github.com/firefliesai/fireflies-plugin",
+  "repository": "https://github.com/firefliesai/fireflies-plugin",
+  "license": "MIT",
+  "keywords": [
+    "fireflies",
+    "fred",
+    "meetings",
+    "transcripts",
+    "mcp"
+  ],
+  "category": "productivity",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

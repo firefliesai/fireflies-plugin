@@ -1,0 +1,28 @@
+{
+  "name": "fireflies",
+  "version": "0.2.0",
+  "description": "Search, quote, share, and manage your Fireflies meetings. Ask Fred about your meetings and connected apps.",
+  "author": {
+    "name": "Fireflies.ai",
+    "url": "https://fireflies.ai"
+  },
+  "homepage": "https://github.com/firefliesai/fireflies-plugin",
+  "repository": "https://github.com/firefliesai/fireflies-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Fireflies",
+    "shortDescription": "Search and ask about your meetings",
+    "longDescription": "Search, summarize and quote your Fireflies.ai meetings with exact transcripts, counts and deep links, and ask Fred, Fireflies' AI chief of staff, for conclusions and briefs that span your meetings and connected apps such as Slack and Notion.",
+    "defaultPrompt": "Summarize my most recent meeting.",
+    "developerName": "Fireflies.ai",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://fireflies.ai"
+  }
+}
