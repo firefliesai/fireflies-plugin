@@ -16,6 +16,7 @@
     "transcripts",
     "mcp"
   ],
+  "logo": "assets/logo.svg",
   "category": "productivity",
   "skills": "./skills/",
   "commands": "./commands/",
