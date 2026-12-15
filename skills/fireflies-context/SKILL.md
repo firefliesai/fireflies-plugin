@@ -8,11 +8,13 @@ description: Retrieve what a call actually established — the decision, who mad
 The question is usually one of three: is this the approach we agreed on, was that decision actually
 made or only floated, and who said they'd own it. All three are answerable from the recording.
 
-Use `fireflies_get_transcripts` with a keyword and a date range to find the meetings, then
-`fireflies_get_summary` for decisions, action items and keywords, and
+Use `fireflies_get_transcripts` with a keyword, `scope: "all"` and a date range to find the
+meetings. The keyword matches titles only by default, and a decision about caching is often made in
+a meeting called "Weekly sync", so `scope: "all"` searches what was said as well as the titles. Then
+use `fireflies_get_summary` for decisions, action items and keywords, and
 `fireflies_get_transcript` when the exact wording matters. `fireflies_search` accepts a compact
-grammar (`keyword:"caching" scope:sentences from:2026-07-01 limit:20`) and is the fastest way to
-narrow by participant, organizer or channel.
+grammar (`keyword:"caching" scope:all from:2026-07-01 limit:20`) and is the fastest way to narrow by
+participant, organizer or channel.
 
 Lead with the decision itself, then the meeting title and date and the people in it, and link
 straight to the moment: `https://app.fireflies.ai/view/{transcriptId}?t={seconds}`, converting the

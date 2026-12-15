@@ -186,7 +186,7 @@ Claude Code and Cursor only. Codex plugins have no commands.
 ### Agent and rule
 
 - **`fireflies-engineer`** (Claude Code and Cursor): a subagent that builds features while checking the calls behind them, cites the meeting it relies on, and says when it goes past what any call covered.
-- **`fireflies-meeting-context`** (Cursor only): an always-on rule. It tells the agent to look up past and live calls instead of asking you to recall them, and to confirm before any tool that shares, creates, moves, renames or changes the visibility of something.
+- **`fireflies-meeting-context`** (Cursor only): an always-on rule. It tells the agent to look up past and live calls instead of asking you to recall them, and to confirm before every tool that writes to your account, including edits to a transcript.
 
 ### Which server for what
 

@@ -20,11 +20,11 @@ reader can open the moment instead of trusting the paraphrase.
 When the evidence for a decision is how something was said — a customer's tone, an objection, a bug
 described in the user's own words — offer to clip it with `fireflies_create_soundbite` rather than
 paraphrasing, and to share the meeting with reviewers via `fireflies_share_meeting`. Always confirm
-with the user before any tool that creates, shares, moves, renames or changes the visibility of
-something in their account — `fireflies_share_meeting`, `fireflies_create_soundbite`,
-`fireflies_revoke_meeting_access`, `fireflies_update_meeting_privacy`,
-`fireflies_update_meeting_title` and `fireflies_move_meeting`. Read-only lookups need no
-confirmation.
+with the user before every tool that writes to their account: anything that creates, shares, moves,
+renames, edits or changes the visibility of something, such as `fireflies_share_meeting`,
+`fireflies_create_soundbite`, `fireflies_revoke_meeting_access`, `fireflies_update_meeting_privacy`,
+`fireflies_update_meeting_title`, `fireflies_move_meeting` and `fireflies_add_transcript_part`.
+Read-only lookups need no confirmation.
 
 When meeting context suggests the conversation continued elsewhere — "I'll follow up on Slack", a
 project that clearly moved between calls, a gap the meetings don't explain — proactively offer to

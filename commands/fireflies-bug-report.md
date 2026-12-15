@@ -27,5 +27,6 @@ Quote directly for anything subjective or ambiguous: "it just spins forever afte
 a paraphrase.
 
 Output something that pastes straight into a ticket, and be generous with detail: whoever picks this
-up was not on the call. Offer to clip the moment with `/fireflies-soundbite` so the ticket links to
-the audio.
+up was not on the call. Offer to clip the moment with the soundbite command
+(`/fireflies:fireflies-soundbite` in Claude Code, `/fireflies-soundbite` in Cursor) so the ticket
+links to the audio.
