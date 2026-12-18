@@ -40,7 +40,7 @@ The first time your client connects, it opens a Fireflies sign-in in your browse
 }
 ```
 
-**Claude Code**: the [plugin below](#fireflies-plugin-for-claude-code-cursor-and-codex) adds this server, Fred and four skills in one install. For this server alone:
+**Claude Code**: the [plugin below](#fireflies-plugin-for-claude-code-cursor-and-codex) adds this server, Fred, skills, slash commands and an agent in one install. For this server alone:
 
 ```sh
 claude mcp add --transport http fireflies https://api.fireflies.ai/mcp
@@ -50,7 +50,7 @@ Then run `/mcp` and pick **fireflies** to sign in. Use one way or the other, not
 
 **Claude (claude.ai and Claude Desktop)**: add `https://api.fireflies.ai/mcp` as a custom connector under **Customize** → **Connectors**.
 
-**Cursor**: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=fireflies&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBpLmZpcmVmbGllcy5haS9tY3AifQ%3D%3D) adds this server alone; the plugin below adds it with Fred and the skills. Pick one. If the link does not open Cursor, add this to `~/.cursor/mcp.json`:
+**Cursor**: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=fireflies&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBpLmZpcmVmbGllcy5haS9tY3AifQ%3D%3D) adds this server alone; the plugin below adds it with Fred, the skills, the slash commands, an agent and a rule. Pick one. If the link does not open Cursor, add this to `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -104,7 +104,7 @@ Which tools your client lists depends on your plan, your organization's settings
 
 ## Fireflies plugin for Claude Code, Cursor and Codex
 
-The plugin connects your agent to the Fireflies MCP server and to Fred. Fireflies provides meeting search, transcripts, summaries, and tools to share or manage meetings. Fred answers questions across your meetings and connected apps such as Slack and Notion. Four skills tell the agent which server to use.
+The plugin connects your agent to the Fireflies MCP server and to Fred. Fireflies provides meeting search, transcripts, summaries, and tools to share or manage meetings. Fred answers questions across your meetings and connected apps such as Slack and Notion. Skills tell the agent which server to use and how to bring meeting context into coding work. Slash commands, an agent and a Cursor rule turn your calls into plans, specs, tickets and PR descriptions.
 
 ### Install
 
@@ -159,6 +159,34 @@ Both servers are run by Fireflies.ai. See the [Fireflies privacy policy](https:/
 | `daily` | `/fireflies:daily` | Builds a daily brief: meetings, decisions, your action items, open follow-ups. |
 | `summarize` | `/fireflies:summarize` | Summarizes one meeting and quotes exactly what someone said, with links into the recording. |
 | `meetings-search` | `/fireflies:meetings-search` | Finds meetings and moments, and counts mentions, with dated links. |
+| `fireflies-context` | `/fireflies:fireflies-context` | Finds what a call decided, who decided it and when, with a link to the moment. |
+| `fireflies-live` | `/fireflies:fireflies-live` | Reads the transcript of a call that is still running. |
+| `fireflies-prep` | `/fireflies:fireflies-prep` | Briefs you before or during a call from earlier meetings and recent changes. |
+| `fireflies-review` | `/fireflies:fireflies-review` | Checks the current change against what was agreed on calls: aligned, missing, new. |
+
+Skills load on their own when they fit the task. You can also call one by name.
+
+### Slash commands
+
+Claude Code and Cursor only. Codex plugins have no commands.
+
+| Claude Code | Cursor | What it does |
+| --- | --- | --- |
+| `/fireflies:fireflies-plan` | `/fireflies-plan` | Turns recent calls into an ordered queue of what to build next. |
+| `/fireflies:fireflies-spec` | `/fireflies-spec` | Writes a `SPEC.md` from what the calls established, each point linked to its moment. |
+| `/fireflies:fireflies-catchup` | `/fireflies-catchup` | Pulls everything said about a project, customer or person into one catch-up document. |
+| `/fireflies:fireflies-bug-report` | `/fireflies-bug-report` | Turns a bug walkthrough on a call into a ticket, in the reporter's words. |
+| `/fireflies:fireflies-pr` | `/fireflies-pr` | Drafts a PR description that cites the calls behind the change. |
+| `/fireflies:fireflies-loose-ends` | `/fireflies-loose-ends` | Compares what was committed to on calls with what landed in the code. |
+| `/fireflies:fireflies-soundbite` | `/fireflies-soundbite` | Clips a moment from a call and returns a share link. |
+| `/fireflies:fireflies-share` | `/fireflies-share` | Shares the meeting behind the work with reviewers. |
+
+`/fireflies-soundbite` and `/fireflies-share` confirm the details with you before they create a clip or grant access.
+
+### Agent and rule
+
+- **`fireflies-engineer`** (Claude Code and Cursor): a subagent that builds features while checking the calls behind them, cites the meeting it relies on, and says when it goes past what any call covered.
+- **`fireflies-meeting-context`** (Cursor only): an always-on rule. It tells the agent to look up past and live calls instead of asking you to recall them, and to confirm before every tool that writes to your account, including edits to a transcript.
 
 ### Which server for what
 
