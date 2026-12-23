@@ -1,7 +1,7 @@
 {
   "name": "fireflies",
   "displayName": "Fireflies",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Search, quote, share, and manage your Fireflies meetings. Ask Fred about your meetings and connected apps.",
   "author": {
     "name": "Fireflies.ai"
@@ -16,7 +16,11 @@
     "transcripts",
     "mcp"
   ],
+  "logo": "assets/logo.svg",
   "category": "productivity",
   "skills": "./skills/",
+  "commands": "./commands/",
+  "agents": "./agents/",
+  "rules": "./rules/",
   "mcpServers": "./.mcp.json"
 }

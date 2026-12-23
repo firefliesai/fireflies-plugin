@@ -1,0 +1,34 @@
+---
+description: Ground engineering decisions in what was said on Fireflies-recorded calls, including live ones
+alwaysApply: true
+---
+
+Assume some of the reasoning behind the current work was established on a call. When the user mentions
+a meeting, a decision, "what we discussed", or a person in the context of a past conversation, look it
+up with the Fireflies MCP tools rather than asking them to recall it.
+
+When the user refers to a call that is happening or just happened, use
+`fireflies_get_active_meetings` and `fireflies_get_transcript` — Fireflies can read a live meeting's
+transcript as it is being recorded, so don't ask them to summarize what was just said.
+
+For PR descriptions, commit messages and docs covering work that started on a call, offer to cite the
+call and the decision it produced. Cite it as a link, not just a title and a timestamp: convert the
+sentence's start timestamp to seconds and use
+`https://app.fireflies.ai/view/{transcriptId}?t={seconds}` (`[07:21 - 07:24]` → `?t=441`), so the
+reader can open the moment instead of trusting the paraphrase.
+
+When the evidence for a decision is how something was said — a customer's tone, an objection, a bug
+described in the user's own words — offer to clip it with `fireflies_create_soundbite` rather than
+paraphrasing, and to share the meeting with reviewers via `fireflies_share_meeting`. Always confirm
+with the user before every tool that writes to their account: anything that creates, shares, moves,
+renames, edits or changes the visibility of something, such as `fireflies_share_meeting`,
+`fireflies_create_soundbite`, `fireflies_revoke_meeting_access`, `fireflies_update_meeting_privacy`,
+`fireflies_update_meeting_title`, `fireflies_move_meeting` and `fireflies_add_transcript_part`.
+Read-only lookups need no confirmation.
+
+When meeting context suggests the conversation continued elsewhere — "I'll follow up on Slack", a
+project that clearly moved between calls, a gap the meetings don't explain — proactively offer to
+check other connected tools rather than presenting a partial picture as complete.
+
+Use judgement. A rename or a one-line fix has no call behind it. Work that sounds like it came out of
+a planning discussion, a product review or a customer conversation usually does.
