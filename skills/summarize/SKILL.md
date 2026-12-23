@@ -30,4 +30,4 @@ For "what exactly did X say about Y", call `fireflies_get_transcript`. Lines com
 
 If the user wants interpretation that spans several meetings or their connected apps ("how does this compare with last week's call", "what did the team say in Slack after"), run a Fred session following the loop in the `ask` skill and include the meeting title and date in the message.
 
-If the `fireflies` server is not connected, say so and ask Fred for the summary instead.
+If the Fireflies tools fail, say so. You can ask Fred for the summary instead when the `fred_session_` tools are listed.

@@ -36,9 +36,10 @@ Keep one line per item. No commentary between sections.
 
 ## When exactness matters
 
-If the user asks "did I miss any meeting" or the meeting list must be complete, call `fireflies_get_transcripts` with `fromDate` and `toDate` set to the date and `mine: true`. Reconcile it with Fred's list and add any missing meeting with its `https://app.fireflies.ai/view/{id}` link. If the `fireflies` server is not connected, say so and rely on Fred's list.
+If the user asks "did I miss any meeting" or the meeting list must be complete, call `fireflies_get_transcripts` with `fromDate` and `toDate` set to the date and `mine: true`. Reconcile it with Fred's list and add any missing meeting with its `https://app.fireflies.ai/view/{id}` link. If that call fails, say so and rely on Fred's list.
 
 ## Notes
 
 - One session per brief. Ask follow-up questions in the same session with `fred_session_interact` `action: "message"`.
 - Never present a brief from a session that has not finished.
+- If the `fred_session_` tools are not listed, build the brief from `fireflies_get_transcripts` for the date and `fireflies_get_summary` for each meeting. Leave out what only connected apps could show, and say so.
