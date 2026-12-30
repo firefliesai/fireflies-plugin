@@ -36,4 +36,4 @@ For moments, add the speaker, the quoted line, and a deep link that starts there
 
 No results: say which filters you used and suggest one way to widen them.
 
-If the `fireflies` server is not connected, say so and ask Fred instead, noting that its counts are not exact.
+If the Fireflies tools fail, say so. You can ask Fred instead when the `fred_session_` tools are listed, noting that its counts are not exact.

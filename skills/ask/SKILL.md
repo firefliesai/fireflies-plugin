@@ -1,6 +1,6 @@
 ---
 name: ask
-description: "Use when the user wants to ask Fred, Fireflies' AI chief of staff, anything about their meetings or connected apps (Slack, Notion, Shortcut, and others), or to follow up on an earlier Fred conversation. Uses the Fred MCP tools (fred_session_create, fred_session_interact, fred_session_gather, fred_session_search, fred_session_events, fred_session_attachments) and routes exact quotes, counts, and timestamps to the Fireflies MCP tools. Owns the Fred session loop that the other skills in this plugin follow."
+description: "Use when the user wants to ask Fred, Fireflies' AI chief of staff, anything about their meetings or connected apps (Slack, Notion, Shortcut, and others), or to follow up on an earlier Fred conversation. Uses the Fred MCP tools (fred_session_create, fred_session_interact, fred_session_gather, fred_session_search, fred_session_events, fred_session_attachments, fred_session_nest) and routes exact quotes, counts, and timestamps to the Fireflies MCP tools. Owns the Fred session loop that the other skills in this plugin follow."
 ---
 
 # Ask Fred
@@ -14,13 +14,15 @@ Fred answers questions by running a session. A session is asynchronous: you star
 | Conclusions, synthesis, a brief, "what did we decide", context that spans meetings or apps | Fred |
 | Verbatim quotes, exact counts, timestamps, deep links into a recording | Fireflies tools (`fireflies_get_transcripts`, `fireflies_get_transcript`, or `fireflies_search` when listed) |
 
-If the `fireflies` server is not connected, say so in one line and ask Fred instead.
+Both sets of tools come from the `fireflies` MCP server. If it is not connected, say so in one line and stop.
+
+If the `fireflies_` tools are listed but the `fred_session_` tools are not, Fred is not turned on for this connection. Say so once: the user can reconnect the `fireflies` server with OAuth and keep **Fred read** and **Fred write** checked (API key connections never list Fred). If `fred_setup_instructions` is listed, call it and pass on its steps; it answers with the code `FRED_NOT_ENABLED`, which is expected. Until then, answer from the Fireflies tools: find the meetings with `fireflies_get_transcripts`, read `fireflies_get_summary` for each, and say which meetings the answer covers.
 
 ## Start or continue
 
 Fred answers an open question ("what can you tell me about my meetings?") with a menu of what it can do instead of looking anything up. Before sending, turn a broad question into a concrete request with a scope: which meetings or period, and what to return. For example, send "Give me an overview of my recorded meetings from the last 30 days (titles, dates, attendees, key takeaways, my action items) and my calendar for the next 7 days" rather than the user's words verbatim.
 
-- New question: call `fred_session_create` with `message` (the concrete request, up to 20,000 characters) and a short `title`. Pass a stable `idempotencyKey`, a short slug plus a timestamp such as `q3-pricing-20261009T1634`, and reuse the same key if you retry the call. A retry with the same key returns the existing session instead of starting a duplicate.
+- New question: call `fred_session_create` with `message` (the concrete request, up to 32,000 characters) and a short `title`. Pass a stable `idempotencyKey`, a short slug plus a timestamp such as `q3-pricing-20261009T1634`, and reuse the same key if you retry the call. A retry with the same key returns the existing session instead of starting a duplicate.
 - Follow-up in the current conversation: call `fred_session_interact` with `action: "message"`, the same `sessionId`, and the new `message`.
 - The user refers to an earlier Fred chat ("the one about pricing", "yesterday's Fred conversation"): find it with `fred_session_search` (`query` matches titles, `limit` up to 50; pass `nextCursor` back verbatim as `cursor` to page). Then continue it with `action: "message"`. If the session is archived, call `action: "unarchive"` first.
 
@@ -45,6 +47,8 @@ To gather several sessions at once, pass up to 50 `sessionIds` and `waitFor: "an
 To show how Fred reached an answer, list the session's steps with `fred_session_events` (`action: "list"`, or `"search"` with `textFilter`), then read one with `action: "details"` and its `eventId`.
 
 The user can stop a running session: `fred_session_interact` with `action: "cancel"`. The returned `cancelled` state acknowledges the request. The run stops asynchronously, so a read right after may still say `running`.
+
+When the user wants related sessions kept together, move them with `fred_session_nest`: pass `sessionIds` and either `parentSessionId` or a `stackKey` with a `stackTitle`. `action: "unnest"` moves them back to the top level.
 
 ## Writes and Fred's questions
 
@@ -80,12 +84,14 @@ A failed call returns `isError: true` with `{ error: { code, message }, tool, co
 | `IDEMPOTENCY_CONFLICT` | The key was already used with a different message. Generate a new `idempotencyKey`. |
 | `NOT_CANCELABLE` | The session already settled. Read it with `action: "get"`. |
 | `TIMEOUT` | Treat as still running and continue the session loop. |
-| `PERMISSION_DENIED` | The connection lacks a scope. Ask the user to reconnect the `fred` server and grant `askfred.write`. |
+| `PERMISSION_DENIED` | The connection lacks a scope. Ask the user to reconnect the `fireflies` server and keep **Fred read** and **Fred write** checked. |
 | `INTERNAL` | Report it with the `correlationId` and offer a retry. |
 
 ## Attachments
 
 When Fred produced files, list them with `fred_session_attachments` (`includeDownloadUrls: true` for links). Signed URLs are short-lived. Hand them to the user right away. Never write them to files, memory, or notes, and never cache them for later.
+
+The same call lists the Knowledge Base pages Fred read (`knowledgePages`). For a page's exact Markdown, call it again with the page's ID as `kbNodeId`, and pass each `nextOffset` back as `offset` until it is absent. If the page's version changes on the way, start again at offset 0.
 
 ## Answering
 
