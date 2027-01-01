@@ -64,6 +64,21 @@ Then run `/mcp` and pick **fireflies** to sign in. Use one way or the other, not
 
 **ChatGPT**: add `https://api.fireflies.ai/mcp` as a custom MCP server, following [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
 
+**Agent Foundation (a13n)**: Fireflies is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#fireflies). In **Harness UI**, save the following YAML configuration and complete OAuth sign-in:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-fireflies
+name: Fireflies
+transport:
+  url: https://api.fireflies.ai/mcp
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://api.fireflies.ai/mcp` as a remote HTTP MCP server with OAuth.
+
 **Any other MCP client** that supports Streamable HTTP: point it at `https://api.fireflies.ai/mcp`.
 
 **With an API key instead of OAuth**: send your key as `Authorization: Bearer <your API key>`. You find the key in Fireflies under **Settings** → **Developer Settings**. For example, in a client that only runs local servers:
